@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Pricing Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,sans-serif;
+  background:#f3f1fa;color:#25233a;
+  display:flex;justify-content:center;align-items:center;
+  min-height:100vh;padding:20px
+}
+.container{
+  background:white;width:100%;max-width:460px;
+  padding:30px;border-radius:18px;
+  box-shadow:0 8px 30px #00000012
+}
+h1{text-align:center;color:#6546c8}
+.subtitle{text-align:center;color:#777;margin-bottom:25px}
+label{display:block;margin:15px 0 7px;font-weight:bold}
+input{
+  width:100%;padding:12px;border:1px solid #ddd;
+  border-radius:8px;font-size:16px
+}
+button{
+  width:100%;padding:14px;margin-top:22px;
+  border:0;border-radius:8px;background:#6546c8;
+  color:white;font-size:16px;cursor:pointer
+}
+button:hover{background:#5033ac}
+.result{
+  margin-top:22px;padding:18px;background:#f5f1ff;
+  border-radius:12px;line-height:2
+}
+.total{font-size:23px;font-weight:bold;color:#6546c8}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Smart Pricing Calculator</h1>
+  <p class="subtitle">Calculate your order price instantly</p>
+
+  <label>Product Price (Rs.)</label>
+  <input type="number" id="price" min="0" value="1000">
+
+  <label>Quantity</label>
+  <input type="number" id="quantity" min="1" value="1">
+
+  <label>Discount (%)</label>
+  <input type="number" id="discount" min="0" max="100" value="10">
+
+  <label>Tax (%)</label>
+  <input type="number" id="tax" min="0" value="5">
+
+  <button onclick="calculatePrice()">Calculate Total</button>
+
+  <div class="result">
+    <div>Subtotal: Rs. <span id="subtotal">1000.00</span></div>
+    <div>Discount: Rs. <span id="discountAmount">100.00</span></div>
+    <div>Tax: Rs. <span id="taxAmount">45.00</span></div>
+    <hr>
+    <div class="total">Grand Total: Rs. <span id="total">945.00</span></div>
+  </div>
+</div>
+
+<script>
+function calculatePrice(){
+  const price = Number(document.getElementById("price").value);
+  const quantity = Number(document.getElementById("quantity").value);
+  const discount = Number(document.getElementById("discount").value);
+  const tax = Number(document.getElementById("tax").value);
+
+  if(!Number.isFinite(price) || !Number.isFinite(quantity) ||
+     !Number.isFinite(discount) || !Number.isFinite(tax) ||
+     price < 0 || quantity < 1 ||
+     !Number.isInteger(quantity) ||
+     discount < 0 || discount > 100 || tax < 0){
+    alert("Please enter valid values.");
+    return;
+  }
+
+  const subtotal = price * quantity;
+  const discountAmount = subtotal * discount / 100;
+  const afterDiscount = subtotal - discountAmount;
+  const taxAmount = afterDiscount * tax / 100;
+  const total = afterDiscount + taxAmount;
+
+  document.getElementById("subtotal").textContent = subtotal.toFixed(2);
+  document.getElementById("discountAmount").textContent = discountAmount.toFixed(2);
+  document.getElementById("taxAmount").textContent = taxAmount.toFixed(2);
+  document.getElementById("total").textContent = total.toFixed(2);
+}
+calculatePrice();
+</script>
+</body>
+</html>
